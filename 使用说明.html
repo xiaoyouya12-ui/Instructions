@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稿见 · 使用说明（v1.0.2 测试版）</title>
+<style>
+  :root { --ink:#25314a; --muted:#68758c; --line:#e5eaf2; --brand:#4f6bd8; --brand-soft:#eef2ff; --ok:#2f9f90; --warn:#b5772c; --warn-soft:#fdf6ea; --bg:#f6f8fc; --card:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0 16px 64px; color:var(--ink); background:var(--bg); font:15px/1.75 "Microsoft YaHei","PingFang SC","Segoe UI",sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header.hero { padding: 42px 0 8px; text-align:center; }
+  header.hero h1 { margin:0 0 10px; font-size:30px; letter-spacing:-.02em; }
+  header.hero p { margin:0 auto; max-width:560px; color:var(--muted); }
+  .badge { display:inline-block; margin-bottom:14px; padding:3px 12px; border-radius:999px; background:var(--brand-soft); color:var(--brand); font-size:12px; font-weight:600; }
+  section { margin-top:30px; padding:24px 26px; background:var(--card); border:1px solid var(--line); border-radius:12px; }
+  h2 { margin:0 0 6px; font-size:20px; }
+  h2 .no { display:inline-grid; place-items:center; width:26px; height:26px; margin-right:9px; border-radius:50%; background:var(--brand); color:#fff; font-size:14px; vertical-align:-3px; }
+  h3 { margin:20px 0 6px; font-size:15px; }
+  p, li { color:#3c4a63; }
+  .lead { margin-top:2px; color:var(--muted); font-size:13.5px; }
+  kbd { display:inline-block; padding:1px 8px; border:1px solid #d4dcEA; border-bottom-width:2px; border-radius:5px; background:#f4f7fd; color:#33415c; font:bold 12.5px/1.7 "Microsoft YaHei",sans-serif; white-space:nowrap; }
+  .steps { margin:14px 0 0; padding:0; list-style:none; counter-reset:s; }
+  .steps li { position:relative; margin:0 0 14px; padding:14px 16px 14px 58px; border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:9px; background:#fbfcff; counter-increment:s; }
+  .steps li::before { content:counter(s); position:absolute; left:16px; top:14px; display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--brand-soft); color:var(--brand); font-weight:700; }
+  .steps strong { display:block; margin-bottom:3px; font-size:15px; }
+  .steps small { color:var(--muted); }
+  .tip, .money, .danger { margin:12px 0 0; padding:10px 14px; border-radius:8px; font-size:13.5px; }
+  .tip { background:var(--brand-soft); color:#3c529f; }
+  .money { background:var(--warn-soft); color:var(--warn); border:1px solid #ecd9b8; }
+  .danger { background:#fdf0ef; color:#a44843; border:1px solid #f0d4d2; }
+  table { width:100%; margin-top:12px; border-collapse:collapse; font-size:13.5px; }
+  th, td { padding:9px 12px; border:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#f2f5fb; color:#39465f; }
+  details { margin:10px 0 0; padding:0 14px; border:1px solid var(--line); border-radius:8px; background:#fbfcfe; }
+  summary { padding:11px 0; cursor:pointer; font-weight:600; }
+  details[open] summary { border-bottom:1px dashed var(--line); margin-bottom:6px; }
+  footer { margin-top:34px; text-align:center; color:#8b96a9; font-size:12px; }
+  @media (max-width:600px){ header.hero h1{font-size:24px;} section{padding:18px 16px;} .steps li{padding-left:52px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="badge">v1.0.2 测试版 · 先跑功能</span>
+  <h1>稿见 · 使用说明</h1>
+  <p>一个在本机运行的公众号创作台：写文章、抓参考、AI 拆解对标、排版、推草稿。你的文章和密钥都保存在你自己的电脑上。</p>
+</header>
+
+<section>
+  <h2>开始前，准备这四样</h2>
+  <table>
+    <tr><th>东西</th><th>去哪拿</th><th>必须吗</th></tr>
+    <tr><td>激活码</td><td>向稿见提供方领取</td><td>必须</td></tr>
+    <tr><td>模型服务 API Key（OpenAI 兼容接口，例如 DeepSeek）</td><td>你自己的模型服务商控制台</td><td>必须（写文章用它）</td></tr>
+    <tr><td>DataXAPI Key（采集对标文章、爆款榜单）</td><td>dataxapi.com 控制台</td><td>可选（不用采集就不填）</td></tr>
+    <tr><td>公众号 AppID / AppSecret</td><td>微信公众平台 → 设置与开发</td><td>可选（只在最后一步推草稿时需要）</td></tr>
+  </table>
+  <p class="money">💰 费用说明：模型费由你的模型服务商收取；DataXAPI 采集一次最多扣 $0.04（低价测试 ≤$0.012），不用采集功能就一分不花。稿见本身不收模型或采集费用。</p>
+</section>
+
+<section>
+  <h2><span class="no">1</span>激活软件</h2>
+  <p>打开 <strong>稿见</strong>，在激活页输入 <kbd>激活码</kbd>，点 <kbd>激活并进入工作台</kbd>。首次激活需要联网，之后可以离线验证。</p>
+  <p class="tip">💡 激活码和你的电脑绑定，一台机器一个码。激活失败先检查有没有多打了空格。</p>
+</section>
+
+<section>
+  <h2><span class="no">2</span>填写账号与风格（最重要的一步）</h2>
+  <p>左侧菜单 <strong>设置区 → 账号与风格</strong>。这里写你这个号的长期定位，保存后<strong>全系统写文章都按这份档案来</strong>，不用每篇重填：</p>
+  <ul>
+    <li><strong>账号名称 / 内容领域</strong>：例如「林间职场笔记 · 职场效率」。</li>
+    <li><strong>目标读者</strong>：写得越具体越好，他们是谁、遇到什么问题。</li>
+    <li><strong>账号长期定位 / 你的身份与经验边界</strong>：能写什么、不能冒充什么。</li>
+    <li><strong>表达语气 / 标题偏好</strong>：例如「坦诚直接少说教」「具体、有问题感，不夸大」。</li>
+    <li><strong>文章字数上下限</strong>：默认 900–1300 字，可改。</li>
+    <li><strong>希望保留的特点 / 不喜欢的表达</strong>（可选）：写 2–4 个具体特点就够。</li>
+  </ul>
+  <p>页面底部还有 <strong>赛道</strong>：一个赛道 = 这个号下的一个内容方向，可以绑定一个对标账号。写作时按赛道套用已拆解的对标写法。</p>
+  <p class="tip">💡 换号时不用重装软件：直接改这一页保存即可，一个软件对应一个号。</p>
+</section>
+
+<section>
+  <h2><span class="no">3</span>连接模型服务（AI 写作的大脑）</h2>
+  <p>左侧菜单 <strong>设置区 → 设置</strong>，填模型服务：</p>
+  <ol>
+    <li><kbd>API 地址</kbd>：填服务商给的接口地址（形如 <code>https://api.xxx.com/v1</code>）。</li>
+    <li><kbd>模型名称</kbd>：必须和服务商控制台显示的 ID 一模一样，例如 <code>deepseek-chat</code>。</li>
+    <li><kbd>创作随机度</kbd>：不确定就选「均衡 · 0.8」。</li>
+    <li><kbd>API Key</kbd>：粘贴你的 Key，然后先点 <kbd>1. 保存模型设置</kbd>，再点 <kbd>2. 测试连接</kbd>。</li>
+  </ol>
+  <p class="tip">💡 Key 用 Windows 本机加密保存，不会发送给稿见服务器。改了地址、模型名或 Key 后要重新保存再测试。</p>
+</section>
+
+<section>
+  <h2><span class="no">4</span>新建一篇文章</h2>
+  <p>回到 <strong>创作区 → 创作工作台</strong>，三个入口任选：</p>
+  <ul>
+    <li><kbd>我有一个主题</kbd>：从自己的想法开始。</li>
+    <li><kbd>我有一篇参考文章</kbd>：手头有一篇想对标的公众号文章，粘贴链接开始（会自动抓取正文）。</li>
+    <li><kbd>继续上次的文章</kbd>：回到最近一篇草稿接着写。</li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">5</span>六步写出并推送</h2>
+  <ul class="steps">
+    <li><strong>第 1 步 · 主题与材料</strong><small>顶部自动显示你的账号风格。填写本篇核心观点、手头材料（有真实经历就写进去，写得越真文章越真），没有对标链接就留空。选了赛道的文章可以用 <kbd>引用赛道拆解的提纲</kbd> 一键套用对标结构。</small></li>
+    <li><strong>第 2 步 · 选题与提纲</strong><small>生成或手写提纲，确认结构后再往下走。</small></li>
+    <li><strong>第 3 步 · 生成初稿</strong><small>AI 按提纲和你的材料写初稿；没有真实材料时它不会编造亲历，只会写观点分析或标注待补充。</small></li>
+    <li><strong>第 4 步 · 审校建议</strong><small>只指出风险和建议，不自动改你的稿。有参考文章的可以点 <kbd>对标复核 →</kbd>，左右并排核对重合度，自己改完再走下一步。</small></li>
+    <li><strong>第 5 步 · 排版预览</strong><small>三种样式选一个：<kbd>不排版</kbd>（简洁正文）、<kbd>杂志风</kbd>（首段下沉、编号小标题）、<kbd>音符律动</kbd>（薄荷绿底色）。排版只改样式，不改文字。</small></li>
+    <li><strong>第 6 步 · 推送草稿</strong><small>需要先在 <strong>设置区 → 发布与连接</strong> 填公众号 AppID / AppSecret 并测试连接。稿见只上传封面并创建<strong>草稿</strong>，不会自动群发——最后发布由你在公众号后台确认。</small></li>
+  </ul>
+</section>
+
+<section>
+  <h2><span class="no">6</span>采集与对标（可选，会花钱的部分）</h2>
+  <ul>
+    <li><strong>采集区 → 素材与链接</strong>：粘贴公众号文章链接抓正文存到本机素材库，点 <kbd>AI 拆解</kbd> 把爆文拆成可复用的写法（标题套路、结构、语气等）。拆解不经过 DataXAPI，只花你的模型费。</li>
+    <li><strong>采集区 → 对标监控</strong>：添加要盯的同行账号。顶部 <kbd>DataXAPI Key 设置</kbd> 折叠条展开后填 Key 并 <kbd>低价测试</kbd>；之后每点一次 <kbd>采集最新文章</kbd> 扣一次费（最多 $0.04）。</li>
+    <li><strong>采集区 → 爆款榜单</strong>：查十万加榜单，单次最高 $0.012，空结果或错误不收费。</li>
+    <li><strong>创作区 → 选题区</strong>：点 <kbd>更新选题（同步榜单 / 对标）</kbd> 把新标题收进来，改写后 <kbd>去写这篇</kbd> 直接送进写作流程。</li>
+    <li><strong>创作区 → 对标复核</strong>：把你写的和参考原文并排放，自动算重合度，自己确认后 <kbd>复核通过，去排版</kbd>。</li>
+  </ul>
+  <p class="money">💰 不想花采集费：不填 DataXAPI Key 即可。粘贴公众号链接抓正文、AI 拆解、写作、排版都不经过付费采集。</p>
+</section>
+
+<section>
+  <h2><span class="no">7</span>数据与隐私</h2>
+  <ul>
+    <li>文章、账号档案、素材、拆解结果全部保存在<strong>你自己的电脑</strong>（本机数据文件夹内）。</li>
+    <li>API Key、AppSecret 用 Windows 本机加密保存，不回显、不发送给稿见服务器。</li>
+    <li>生成文章时，素材和提示词会发给你<strong>自己选择</strong>的模型服务商，请先了解它的数据处理政策。</li>
+    <li>程序激活只发送激活码、设备哈希和版本号。</li>
+  </ul>
+</section>
+
+<section>
+  <h2>常见问题</h2>
+  <details><summary>打开后白屏 / 空白？</summary><p>需要 Microsoft Edge WebView2 运行库（Win10/11 一般已自带）。没有就去微软官网装一个「WebView2 Runtime」，再重新打开。</p></details>
+  <details><summary>点「测试连接」失败？</summary><p>按顺序检查：① API 地址结尾一般是 /v1；② 模型名称必须与控制台完全一致；③ 改过任何一项后要先「保存」再「测试」；④ 账户里是否还有余额。</p></details>
+  <details><summary>AI 写的文章不像我的号？</summary><p>回「账号与风格」把目标读者、语气、身份边界写具体；写文章时把<strong>手头材料</strong>填上真实经历——材料越真，文章越像你。</p></details>
+  <details><summary>推草稿失败？</summary><p>公众号必须是已认证且有草稿箱接口权限；在公众号后台「IP 白名单」里加上你电脑的公网 IP；AppSecret 泄露过就要去后台重置。</p></details>
+  <details><summary>想换一个号？</summary><p>直接改「账号与风格」保存即可，赛道和对标按新号重新配。一个软件对应一个号，不做多号隔离。</p></details>
+  <details><summary>为什么界面按钮和说明不完全一样？</summary><p>当前是 1.0.2 测试版：功能和流程已可用，按钮布局正在按反馈微调。以「先跑通功能」为主，遇到按钮对不上就找最近似名称的那个。</p></details>
+</section>
+
+<section>
+  <h2>遇到问题怎么反馈</h2>
+  <p>把现象截图 + 说明你点的是哪个按钮 + 程序左下角显示的授权状态，发给提供方即可。数据都在本机，重装软件不会丢文章。</p>
+</section>
+
+<footer>稿见 · 公众号创作台 · 本说明对应 v1.0.2 测试版 · 文章与密钥保存在你的电脑上</footer>
+</div>
+</body>
+</html>
